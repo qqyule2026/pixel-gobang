@@ -1,33 +1,33 @@
-import { useGameStore } from '@/stores/gameStore';
-import { motion, AnimatePresence } from 'framer-motion';
-import { playSound } from '@/hooks/use-sound';
+import { AnimatePresence, motion } from "framer-motion";
+import { playSound } from "@/hooks/use-sound";
+import { useGameStore } from "@/stores/gameStore";
 
 export const GameOverlay = () => {
   const { phase, initGame, startNewRun, resetGame, hp, level } = useGameStore();
 
   const handleStartGame = () => {
-    playSound('menuSelect');
+    playSound("menuSelect");
     startNewRun();
   };
 
   const handleNextLevel = () => {
-    playSound('menuSelect');
+    playSound("menuSelect");
     // Generate rewards and show reward screen
     useGameStore.getState().generateRewardOptions();
-    useGameStore.getState().setPhase('reward');
+    useGameStore.getState().setPhase("reward");
   };
 
   const handleRetry = () => {
-    playSound('menuSelect');
+    playSound("menuSelect");
     initGame();
   };
 
   // Don't show for reward screen
-  if (phase === 'reward') return null;
+  if (phase === "reward") return null;
 
   return (
     <AnimatePresence mode="wait">
-      {phase !== 'playing' && (
+      {phase !== "playing" && (
         <motion.div
           key="overlay"
           initial={{ opacity: 0 }}
@@ -39,12 +39,12 @@ export const GameOverlay = () => {
             initial={{ scale: 0.8, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
             exit={{ scale: 0.8, opacity: 0 }}
-            transition={{ type: 'spring', stiffness: 400, damping: 25 }}
+            transition={{ type: "spring", stiffness: 400, damping: 25 }}
             className="flex flex-col items-center gap-8 p-8"
           >
-            {phase === 'menu' && (
+            {phase === "menu" && (
               <>
-                <motion.h1 
+                <motion.h1
                   className="font-pixel text-2xl md:text-4xl text-center leading-relaxed"
                   initial={{ y: -20 }}
                   animate={{ y: 0 }}
@@ -53,8 +53,8 @@ export const GameOverlay = () => {
                   <br />
                   <span className="text-[hsl(var(--neon-green))]">1988</span>
                 </motion.h1>
-                
-                <motion.p 
+
+                <motion.p
                   className="font-retro text-xl text-muted-foreground text-center"
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
@@ -88,16 +88,16 @@ export const GameOverlay = () => {
               </>
             )}
 
-            {phase === 'victory' && (
+            {phase === "victory" && (
               <>
                 <motion.div
                   className="font-pixel text-3xl md:text-5xl text-[hsl(var(--neon-green))]"
-                  animate={{ 
+                  animate={{
                     scale: [1, 1.1, 1],
                   }}
                   transition={{ duration: 1, repeat: Infinity }}
                   style={{
-                    textShadow: '0 0 20px hsl(var(--neon-green))'
+                    textShadow: "0 0 20px hsl(var(--neon-green))",
                   }}
                 >
                   VICTORY!
@@ -126,11 +126,11 @@ export const GameOverlay = () => {
               </>
             )}
 
-            {phase === 'defeat' && (
+            {phase === "defeat" && (
               <>
                 <motion.div
                   className="font-pixel text-3xl md:text-5xl text-destructive"
-                  animate={{ 
+                  animate={{
                     x: [-2, 2, -2, 2, 0],
                   }}
                   transition={{ duration: 0.5, repeat: 3 }}
@@ -138,13 +138,13 @@ export const GameOverlay = () => {
                   DEFEAT
                 </motion.div>
 
-                <motion.p 
+                <motion.p
                   className="font-retro text-xl text-muted-foreground"
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
                   transition={{ delay: 0.3 }}
                 >
-                  {hp <= 0 ? 'GAME OVER' : `HP: ${hp} remaining`}
+                  {hp <= 0 ? "GAME OVER" : `HP: ${hp} remaining`}
                 </motion.p>
 
                 <div className="flex gap-4">
@@ -160,7 +160,10 @@ export const GameOverlay = () => {
                     </motion.button>
                   ) : (
                     <motion.button
-                      onClick={() => { playSound('menuSelect'); resetGame(); }}
+                      onClick={() => {
+                        playSound("menuSelect");
+                        resetGame();
+                      }}
                       className="pixel-btn cursor-pointer"
                       initial={{ y: 20, opacity: 0 }}
                       animate={{ y: 0, opacity: 1 }}

@@ -1,12 +1,12 @@
-import { useEffect, useRef } from 'react';
-import { useGameStore } from '@/stores/gameStore';
-import { playSound } from '@/hooks/use-sound';
+import { useEffect, useRef } from "react";
+import { playSound } from "@/hooks/use-sound";
+import { useGameStore } from "@/stores/gameStore";
 
 export const SoundManager = () => {
   const { lastMove, phase, currentTurn, activeSkill, activeCurses, level, hp } = useGameStore();
   const prevMoveRef = useRef<typeof lastMove>(null);
-  const prevPhaseRef = useRef<typeof phase>('menu');
-  const prevTurnRef = useRef<typeof currentTurn>('player');
+  const prevPhaseRef = useRef<typeof phase>("menu");
+  const _prevTurnRef = useRef<typeof currentTurn>("player");
   const prevSkillRef = useRef<typeof activeSkill>(null);
   const prevCursesRef = useRef<string[]>([]);
   const prevLevelRef = useRef(1);
@@ -17,10 +17,10 @@ export const SoundManager = () => {
     if (lastMove && lastMove !== prevMoveRef.current) {
       // Determine if it was player or AI move based on current turn
       // After a move, turn switches, so if current turn is 'ai', player just moved
-      if (currentTurn === 'ai') {
-        playSound('place');
+      if (currentTurn === "ai") {
+        playSound("place");
       } else {
-        playSound('aiPlace');
+        playSound("aiPlace");
       }
     }
     prevMoveRef.current = lastMove;
@@ -29,12 +29,12 @@ export const SoundManager = () => {
   // Play sound on phase change
   useEffect(() => {
     if (phase !== prevPhaseRef.current) {
-      if (phase === 'victory') {
-        playSound('victory');
-      } else if (phase === 'defeat') {
-        playSound('defeat');
-      } else if (phase === 'playing' && prevPhaseRef.current === 'menu') {
-        playSound('menuSelect');
+      if (phase === "victory") {
+        playSound("victory");
+      } else if (phase === "defeat") {
+        playSound("defeat");
+      } else if (phase === "playing" && prevPhaseRef.current === "menu") {
+        playSound("menuSelect");
       }
     }
     prevPhaseRef.current = phase;
@@ -45,26 +45,26 @@ export const SoundManager = () => {
     if (activeSkill && activeSkill !== prevSkillRef.current) {
       // Play specific skill sound
       switch (activeSkill) {
-        case 'undo':
-          playSound('undo');
+        case "undo":
+          playSound("undo");
           break;
-        case 'crush':
-          playSound('crush');
+        case "crush":
+          playSound("crush");
           break;
-        case 'laser':
-          playSound('laser');
+        case "laser":
+          playSound("laser");
           break;
-        case 'glitch':
-          playSound('glitch');
+        case "glitch":
+          playSound("glitch");
           break;
-        case 'swap':
-          playSound('swap');
+        case "swap":
+          playSound("swap");
           break;
-        case 'dumb':
-          playSound('dumb');
+        case "dumb":
+          playSound("dumb");
           break;
         default:
-          playSound('skill');
+          playSound("skill");
       }
     }
     prevSkillRef.current = activeSkill;
@@ -73,7 +73,7 @@ export const SoundManager = () => {
   // Play sound when new curses are added
   useEffect(() => {
     if (activeCurses.length > prevCursesRef.current.length) {
-      playSound('curse');
+      playSound("curse");
     }
     prevCursesRef.current = activeCurses;
   }, [activeCurses]);
@@ -81,7 +81,7 @@ export const SoundManager = () => {
   // Play sound on level up
   useEffect(() => {
     if (level > prevLevelRef.current) {
-      playSound('levelUp');
+      playSound("levelUp");
     }
     prevLevelRef.current = level;
   }, [level]);
@@ -89,7 +89,7 @@ export const SoundManager = () => {
   // Play sound on HP loss
   useEffect(() => {
     if (hp < prevHpRef.current) {
-      playSound('hpLoss');
+      playSound("hpLoss");
     }
     prevHpRef.current = hp;
   }, [hp]);

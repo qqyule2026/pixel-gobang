@@ -1,17 +1,17 @@
-import { useGameStore } from '@/stores/gameStore';
-import { motion, AnimatePresence } from 'framer-motion';
-import { playSound } from '@/hooks/use-sound';
-import { SkillIcon } from './PixelIcons';
+import { AnimatePresence, motion } from "framer-motion";
+import { playSound } from "@/hooks/use-sound";
+import { useGameStore } from "@/stores/gameStore";
+import { SkillIcon } from "./PixelIcons";
 
 export const RewardScreen = () => {
   const { phase, rewardOptions, selectReward, level } = useGameStore();
 
   const handleSelectReward = (skillId: string) => {
-    playSound('skill');
+    playSound("skill");
     selectReward(skillId);
   };
 
-  if (phase !== 'reward' || rewardOptions.length === 0) return null;
+  if (phase !== "reward" || rewardOptions.length === 0) return null;
 
   return (
     <AnimatePresence>
@@ -45,17 +45,17 @@ export const RewardScreen = () => {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 w-full">
             {rewardOptions.map((skill, index) => {
               const rarityStyles = {
-                common: 'border-foreground',
-                rare: 'border-[hsl(var(--chart-4))] bg-[hsl(var(--chart-4))]/5',
-                legendary: 'border-[hsl(var(--chart-5))] bg-[hsl(var(--chart-5))]/5 animate-pulse',
+                common: "border-foreground",
+                rare: "border-[hsl(var(--chart-4))] bg-[hsl(var(--chart-4))]/5",
+                legendary: "border-[hsl(var(--chart-5))] bg-[hsl(var(--chart-5))]/5 animate-pulse",
               };
               const rarityLabels = {
-                common: { text: '普通', color: 'text-muted-foreground' },
-                rare: { text: '稀有', color: 'text-[hsl(var(--chart-4))]' },
-                legendary: { text: '传说', color: 'text-[hsl(var(--chart-5))]' },
+                common: { text: "普通", color: "text-muted-foreground" },
+                rare: { text: "稀有", color: "text-[hsl(var(--chart-4))]" },
+                legendary: { text: "传说", color: "text-[hsl(var(--chart-5))]" },
               };
-              const rarity = skill.rarity || 'common';
-              
+              const rarity = skill.rarity || "common";
+
               return (
                 <motion.button
                   key={skill.id}
@@ -70,14 +70,16 @@ export const RewardScreen = () => {
                     border-4 bg-card shadow-pixel
                     hover:bg-accent cursor-pointer transition-colors
                     ${rarityStyles[rarity]}
-                    ${skill.type === 'passive' ? 'ring-2 ring-[hsl(var(--neon-green))]/50' : ''}
+                    ${skill.type === "passive" ? "ring-2 ring-[hsl(var(--neon-green))]/50" : ""}
                   `}
                 >
                   <div className="flex items-center gap-2 w-full justify-between">
-                    <span className={`font-pixel text-[8px] uppercase ${rarityLabels[rarity].color}`}>
+                    <span
+                      className={`font-pixel text-[8px] uppercase ${rarityLabels[rarity].color}`}
+                    >
                       {rarityLabels[rarity].text}
                     </span>
-                    {skill.type === 'passive' && (
+                    {skill.type === "passive" && (
                       <span className="font-pixel text-[8px] px-1 bg-[hsl(var(--neon-green))] text-background">
                         被动
                       </span>
@@ -86,18 +88,14 @@ export const RewardScreen = () => {
                   <SkillIcon skillId={skill.id} fallbackEmoji={skill.icon} size={48} />
                   <div className="text-center">
                     <p className="font-pixel text-sm uppercase">{skill.nameCn}</p>
-                    <p className="font-retro text-xs text-muted-foreground mt-1">
-                      {skill.name}
-                    </p>
+                    <p className="font-retro text-xs text-muted-foreground mt-1">{skill.name}</p>
                   </div>
                   <p className="font-retro text-xs text-center leading-relaxed min-h-[3rem]">
                     {skill.description}
                   </p>
-                  {skill.type !== 'passive' && (
+                  {skill.type !== "passive" && (
                     <div className="flex items-center gap-2 mt-auto">
-                      <span className="font-pixel text-[10px]">
-                        ⚡{skill.cost}
-                      </span>
+                      <span className="font-pixel text-[10px]">⚡{skill.cost}</span>
                     </div>
                   )}
                 </motion.button>

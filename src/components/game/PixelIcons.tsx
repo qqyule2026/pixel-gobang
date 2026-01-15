@@ -1,4 +1,4 @@
-import { cn } from '@/lib/utils';
+import { cn } from "@/lib/utils";
 
 interface PixelIconProps {
   className?: string;
@@ -6,17 +6,17 @@ interface PixelIconProps {
 }
 
 // Base pixel icon wrapper
-const PixelIconWrapper = ({ 
-  children, 
-  className, 
-  size = 24 
+const PixelIconWrapper = ({
+  children,
+  className,
+  size = 24,
 }: PixelIconProps & { children: React.ReactNode }) => (
-  <svg 
-    width={size} 
-    height={size} 
-    viewBox="0 0 16 16" 
+  <svg
+    width={size}
+    height={size}
+    viewBox="0 0 16 16"
     className={cn("pixel-icon", className)}
-    style={{ imageRendering: 'pixelated' }}
+    style={{ imageRendering: "pixelated" }}
   >
     {children}
   </svg>
@@ -238,17 +238,26 @@ interface SkillIconRendererProps extends PixelIconProps {
   fallbackEmoji?: string;
 }
 
-export const SkillIcon = ({ skillId, fallbackEmoji, className, size = 24 }: SkillIconRendererProps) => {
+export const SkillIcon = ({
+  skillId,
+  fallbackEmoji,
+  className,
+  size = 24,
+}: SkillIconRendererProps) => {
   const IconComponent = SkillIconMap[skillId];
-  
+
   if (IconComponent) {
     return <IconComponent className={className} size={size} />;
   }
-  
+
   // Fallback to emoji if no pixel icon available
   if (fallbackEmoji) {
-    return <span className={className} style={{ fontSize: size * 0.8 }}>{fallbackEmoji}</span>;
+    return (
+      <span className={className} style={{ fontSize: size * 0.8 }}>
+        {fallbackEmoji}
+      </span>
+    );
   }
-  
+
   return null;
 };

@@ -1,4 +1,4 @@
-import React from 'react';
+import type React from "react";
 
 interface BossIconProps {
   className?: string;
@@ -7,7 +7,13 @@ interface BossIconProps {
 
 // BOSS 1: 新手教官 - 像素风格机器人头像
 export const IconBossRookie: React.FC<BossIconProps> = ({ size = 32 }) => (
-  <svg width={size} height={size} viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <svg
+    width={size}
+    height={size}
+    viewBox="0 0 16 16"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+  >
     {/* 头部轮廓 */}
     <rect x="3" y="2" width="10" height="10" fill="hsl(var(--muted))" />
     <rect x="4" y="3" width="8" height="8" fill="hsl(var(--card))" />
@@ -26,7 +32,13 @@ export const IconBossRookie: React.FC<BossIconProps> = ({ size = 32 }) => (
 
 // BOSS 2: 策略大师 - 带皇冠的棋子
 export const IconBossStrategist: React.FC<BossIconProps> = ({ size = 32 }) => (
-  <svg width={size} height={size} viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <svg
+    width={size}
+    height={size}
+    viewBox="0 0 16 16"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+  >
     {/* 皇冠 */}
     <rect x="4" y="0" width="1" height="2" fill="hsl(var(--chart-4))" />
     <rect x="7" y="0" width="2" height="1" fill="hsl(var(--chart-4))" />
@@ -47,7 +59,13 @@ export const IconBossStrategist: React.FC<BossIconProps> = ({ size = 32 }) => (
 
 // BOSS 3: 速攻狂魔 - 带闪电的头像
 export const IconBossSpeed: React.FC<BossIconProps> = ({ size = 32 }) => (
-  <svg width={size} height={size} viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <svg
+    width={size}
+    height={size}
+    viewBox="0 0 16 16"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+  >
     {/* 头部 */}
     <rect x="4" y="3" width="8" height="8" fill="hsl(var(--chart-2))" />
     <rect x="5" y="4" width="6" height="6" fill="hsl(var(--card))" />
@@ -70,7 +88,13 @@ export const IconBossSpeed: React.FC<BossIconProps> = ({ size = 32 }) => (
 
 // BOSS 4: 防守铁壁 - 盾牌形状
 export const IconBossDefender: React.FC<BossIconProps> = ({ size = 32 }) => (
-  <svg width={size} height={size} viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <svg
+    width={size}
+    height={size}
+    viewBox="0 0 16 16"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+  >
     {/* 盾牌外形 */}
     <rect x="2" y="1" width="12" height="3" fill="hsl(var(--muted-foreground))" />
     <rect x="2" y="4" width="12" height="6" fill="hsl(var(--muted-foreground))" />
@@ -93,7 +117,13 @@ export const IconBossDefender: React.FC<BossIconProps> = ({ size = 32 }) => (
 
 // BOSS 5: 混沌术士 - 扭曲的脸
 export const IconBossChaos: React.FC<BossIconProps> = ({ size = 32 }) => (
-  <svg width={size} height={size} viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <svg
+    width={size}
+    height={size}
+    viewBox="0 0 16 16"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+  >
     {/* 扭曲头部 */}
     <rect x="3" y="2" width="10" height="10" fill="hsl(var(--chart-5))" />
     <rect x="2" y="4" width="2" height="6" fill="hsl(var(--chart-5))" />
@@ -119,7 +149,13 @@ export const IconBossChaos: React.FC<BossIconProps> = ({ size = 32 }) => (
 
 // BOSS 6: 预言家 - 带第三只眼
 export const IconBossProphet: React.FC<BossIconProps> = ({ size = 32 }) => (
-  <svg width={size} height={size} viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <svg
+    width={size}
+    height={size}
+    viewBox="0 0 16 16"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+  >
     {/* 头巾 */}
     <rect x="3" y="0" width="10" height="3" fill="hsl(var(--chart-1))" />
     <rect x="2" y="3" width="12" height="2" fill="hsl(var(--chart-1))" />
@@ -143,7 +179,13 @@ export const IconBossProphet: React.FC<BossIconProps> = ({ size = 32 }) => (
 
 // BOSS 7: 镜像魔 - 对称设计
 export const IconBossMirror: React.FC<BossIconProps> = ({ size = 32 }) => (
-  <svg width={size} height={size} viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <svg
+    width={size}
+    height={size}
+    viewBox="0 0 16 16"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+  >
     {/* 镜框 */}
     <rect x="1" y="1" width="14" height="14" fill="hsl(var(--muted-foreground))" />
     <rect x="2" y="2" width="12" height="12" fill="hsl(var(--card))" />
@@ -167,7 +209,13 @@ export const IconBossMirror: React.FC<BossIconProps> = ({ size = 32 }) => (
 
 // BOSS 8: 终极AI - 红眼机器
 export const IconBossFinal: React.FC<BossIconProps> = ({ size = 32 }) => (
-  <svg width={size} height={size} viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <svg
+    width={size}
+    height={size}
+    viewBox="0 0 16 16"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+  >
     {/* 机械外壳 */}
     <rect x="2" y="2" width="12" height="12" fill="hsl(var(--foreground))" />
     <rect x="3" y="3" width="10" height="10" fill="hsl(var(--card))" />
@@ -217,11 +265,11 @@ interface BossIconComponentProps {
 
 export const BossIcon: React.FC<BossIconComponentProps> = ({ bossId, size = 32, className }) => {
   const IconComponent = BossIconMap[bossId];
-  
+
   if (!IconComponent) {
     return <span className={className}>👾</span>;
   }
-  
+
   return (
     <span className={className}>
       <IconComponent size={size} />
