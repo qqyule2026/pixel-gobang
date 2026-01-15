@@ -1,0 +1,237 @@
+@import url("https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=VT323&display=swap");
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* 五子棋 1988 - Modern Pixel Minimalist Design System */
+
+@layer base {
+  :root {
+    /* Retro Off-White Background */
+    --background: 40 20% 94%;
+    --foreground: 0 0% 8%;
+
+    --card: 40 15% 96%;
+    --card-foreground: 0 0% 8%;
+
+    --popover: 40 15% 96%;
+    --popover-foreground: 0 0% 8%;
+
+    /* Pure Black Primary */
+    --primary: 0 0% 8%;
+    --primary-foreground: 40 20% 94%;
+
+    --secondary: 40 10% 88%;
+    --secondary-foreground: 0 0% 8%;
+
+    --muted: 40 10% 88%;
+    --muted-foreground: 0 0% 45%;
+
+    --accent: 40 10% 88%;
+    --accent-foreground: 0 0% 8%;
+
+    /* Warning Red */
+    --destructive: 0 85% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 0 0% 75%;
+    --input: 0 0% 75%;
+    --ring: 0 0% 8%;
+
+    --radius: 0px;
+
+    /* Game-specific tokens */
+    --highlight-glow: 35 100% 55%;
+    --warning-red: 0 85% 60%;
+    --player-black: 0 0% 8%;
+    --ai-white: 0 0% 95%;
+    --board-line: 0 0% 25%;
+    --board-bg: 40 30% 85%;
+    
+    /* Pixel shadows */
+    --pixel-shadow: 4px 4px 0px hsl(0 0% 8%);
+    --pixel-shadow-sm: 2px 2px 0px hsl(0 0% 8%);
+    --pixel-shadow-hover: 2px 2px 0px hsl(0 0% 8%);
+
+    --sidebar-background: 40 15% 96%;
+    --sidebar-foreground: 0 0% 8%;
+    --sidebar-primary: 0 0% 8%;
+    --sidebar-primary-foreground: 40 20% 94%;
+    --sidebar-accent: 40 10% 88%;
+    --sidebar-accent-foreground: 0 0% 8%;
+    --sidebar-border: 0 0% 75%;
+    --sidebar-ring: 0 0% 8%;
+
+    --chart-1: 120 100% 50%;
+    --chart-2: 0 85% 60%;
+    --chart-3: 45 100% 50%;
+    --chart-4: 200 100% 50%;
+    --chart-5: 280 100% 50%;
+  }
+
+  .dark {
+    /* Deep Space Grey Background */
+    --background: 220 15% 12%;
+    --foreground: 0 0% 92%;
+
+    --card: 220 15% 16%;
+    --card-foreground: 0 0% 92%;
+
+    --popover: 220 15% 16%;
+    --popover-foreground: 0 0% 92%;
+
+    /* Pure White Primary */
+    --primary: 0 0% 92%;
+    --primary-foreground: 220 15% 12%;
+
+    --secondary: 220 10% 22%;
+    --secondary-foreground: 0 0% 92%;
+
+    --muted: 220 10% 22%;
+    --muted-foreground: 0 0% 55%;
+
+    --accent: 220 10% 22%;
+    --accent-foreground: 0 0% 92%;
+
+    /* Warning Red */
+    --destructive: 0 85% 55%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 10% 28%;
+    --input: 220 10% 28%;
+    --ring: 0 0% 92%;
+
+    /* Game-specific tokens - Dark Mode */
+    --highlight-glow: 35 100% 50%;
+    --warning-red: 0 85% 55%;
+    --player-black: 0 0% 92%;
+    --ai-white: 0 0% 20%;
+    --board-line: 0 0% 60%;
+    --board-bg: 220 12% 18%;
+    
+    --pixel-shadow: 4px 4px 0px hsl(0 0% 0%);
+    --pixel-shadow-sm: 2px 2px 0px hsl(0 0% 0%);
+    --pixel-shadow-hover: 2px 2px 0px hsl(0 0% 0%);
+
+    --sidebar-background: 220 15% 14%;
+    --sidebar-foreground: 0 0% 92%;
+    --sidebar-primary: 35 100% 50%;
+    --sidebar-primary-foreground: 0 0% 8%;
+    --sidebar-accent: 220 10% 22%;
+    --sidebar-accent-foreground: 0 0% 92%;
+    --sidebar-border: 220 10% 28%;
+    --sidebar-ring: 0 0% 92%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-pixel antialiased;
+    image-rendering: pixelated;
+  }
+}
+
+@layer components {
+  /* Pixel Button Style */
+  .pixel-btn {
+    @apply relative inline-flex items-center justify-center px-6 py-3 font-pixel text-sm uppercase tracking-wider;
+    @apply bg-primary text-primary-foreground;
+    @apply border-2 border-foreground;
+    box-shadow: var(--pixel-shadow);
+    transition: all 0.05s ease;
+  }
+  
+  .pixel-btn:hover {
+    box-shadow: var(--pixel-shadow-hover);
+    transform: translate(2px, 2px);
+  }
+  
+  .pixel-btn:active {
+    box-shadow: none;
+    transform: translate(4px, 4px);
+  }
+
+  /* Glitch Effect */
+  .glitch {
+    animation: glitch 0.3s ease;
+  }
+
+  @keyframes glitch {
+    0%, 100% { transform: translate(0); filter: none; }
+    20% { transform: translate(-2px, 2px); filter: hue-rotate(90deg); }
+    40% { transform: translate(2px, -2px); filter: hue-rotate(180deg); }
+    60% { transform: translate(-2px, -2px); filter: hue-rotate(270deg); }
+    80% { transform: translate(2px, 2px); filter: hue-rotate(360deg); }
+  }
+
+  /* Breathing Glow for 3-connect */
+  .piece-glow {
+    animation: pieceGlow 1.5s ease-in-out infinite;
+  }
+
+  @keyframes pieceGlow {
+    0%, 100% { box-shadow: 0 0 0 0 hsl(var(--highlight-glow) / 0); }
+    50% { box-shadow: 0 0 12px 4px hsl(var(--highlight-glow) / 0.6); }
+  }
+
+  /* Danger Shake for 4-connect - uses warning red */
+  .piece-danger {
+    animation: dangerShake 0.15s ease-in-out infinite, dangerGlow 0.5s ease-in-out infinite;
+  }
+
+  @keyframes dangerShake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-2px); }
+    75% { transform: translateX(2px); }
+  }
+
+  @keyframes dangerGlow {
+    0%, 100% { box-shadow: 0 0 8px 2px hsl(var(--warning-red) / 0.4); }
+    50% { box-shadow: 0 0 16px 4px hsl(var(--warning-red) / 0.7); }
+  }
+
+  /* Victory Line */
+  .victory-line {
+    animation: victoryPulse 0.5s ease-out forwards;
+  }
+
+  @keyframes victoryPulse {
+    0% { opacity: 0; transform: scale(0.8); }
+    50% { opacity: 1; transform: scale(1.1); }
+    100% { opacity: 1; transform: scale(1); }
+  }
+
+  /* Scanlines Overlay */
+  .scanlines::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      hsl(0 0% 0% / 0.03) 2px,
+      hsl(0 0% 0% / 0.03) 4px
+    );
+    pointer-events: none;
+  }
+
+  /* Energy Bar */
+  .energy-segment {
+    @apply w-8 h-4 border-2 border-foreground transition-all duration-200;
+  }
+
+  .energy-segment.filled {
+    @apply bg-[hsl(var(--highlight-glow))];
+    box-shadow: 0 0 8px hsl(var(--highlight-glow) / 0.5);
+  }
+
+  .energy-segment.empty {
+    @apply bg-muted;
+  }
+}
